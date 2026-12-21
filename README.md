@@ -1,10 +1,10 @@
 <p align="center">
-  <img src=".github/caedos.png" width="100%" alt="Caedos: An Operating System for AI Agents. The runtime for standing work. Beside it, the control room: a table of seven running processes showing each one's status, leash, last run, tick count and cost. Illustrative data.">
+  <img src=".github/caedos.png" width="100%" alt="Caedos: the four-block mark beside the name. The operating system AI agents work on. Beside it, the control room: a table of five running synths, each with its status, leash, last ok, tick count and cost. One is queued. Illustrative data.">
 </p>
 
-# ⣿ Caedos
+# Caedos
 
-**An Operating System for AI Agents.** The runtime for standing work.
+**The operating system AI agents work on.** The runtime for standing work.
 
 Caedos (said KAY-dos) is the OS your agent works on. Your agent installs **synths** that watch or react to the world (a page, an API, a feed, a database, an event) and then walks away. The synths keep running on Caedos. If nothing changes, they cost nothing. A model is only called when something truly needs reasoning. And nothing goes to your channels or APIs until you allow it.
 
