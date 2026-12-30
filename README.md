@@ -1,12 +1,12 @@
 <p align="center">
-  <img src=".github/caedos.png" width="100%" alt="Caedos: the four-block mark beside the name. The operating system AI agents work on. Beside it, the control room: a table of five running synths, each with its status, leash, last ok, tick count and cost. One is queued. Illustrative data.">
+  <img src=".github/caedos.png" width="100%" alt="Caedos. Your AI sets up the job. Caedos runs the same steps every time. Beside it, the control room: a table of seven running synths, each with its goal, state, last run and cost. The first three watch for GitHub outages, compare weekly downloads, and check new releases. One has a message waiting for an OK. Illustrative data.">
 </p>
 
 # Caedos
 
-**The operating system AI agents work on.** The runtime for standing work.
+**Your AI sets up the job. Caedos runs the same steps every time.**
 
-Caedos (said KAY-dos) is the OS your agent works on. Your agent installs **synths** that watch or react to the world (a page, an API, a feed, a database, an event) and then walks away. The synths keep running on Caedos. If nothing changes, they cost nothing. A model is only called when something truly needs reasoning. And nothing goes to your channels or APIs until you allow it.
+Caedos (said KAY-dos) is for jobs that repeat: watching for outages, comparing your numbers each week, starting Claude Code when something new comes out. You ask your AI, and it writes a small program for the job, called a **synth**. Caedos runs it on your computer and keeps a record of every run. Nothing goes to your channels or APIs until you allow it. The steps change only when you or your AI edits them, or Caedos repairs them.
 
 > [!NOTE]
 > **Caedos is closed source.** This repository holds the releases, issues and discussions. There's no source code here.
@@ -56,7 +56,7 @@ Any other MCP client: the command `caedos` (its full path if it isn't on your PA
 
 ## The problem
 
-**You keep asking. It keeps forgetting.** You ask your assistant. It looks, it answers, and the moment the chat closes, the work stops. So every morning you ask again: did the upstream ship a release? Did the status page go red? Did anyone mention you on Hacker News?
+**You keep asking. It keeps forgetting.** You ask your assistant. It looks, it answers, and the moment the chat closes, the work stops. So you ask again: did the upstream ship a release? Did the status page go red? Did anyone mention you on Hacker News?
 
 The usual workarounds, and what each one costs:
 
@@ -79,7 +79,7 @@ The usual workarounds, and what each one costs:
 
 ## Who does what
 
-**Your AI writes. Caedos runs. You decide.** Caedos splits standing work into the part a model is good at (writing the synth) and the part it isn't (running it faithfully and cheaply, tick after tick).
+**Your AI writes. Caedos runs. You decide.** Caedos splits the work into the part a model is good at (writing the synth) and the part it isn't (running it faithfully and cheaply, tick after tick).
 
 | | Who | What they do |
 |---|---|---|
@@ -108,7 +108,7 @@ A deterministic gate in the middle decides whether a model is needed. If nothing
 - **A bill you can predict.** Deterministic checks are free. Model calls get a daily dollar budget, a hard cap, and a monthly estimate before you deploy.
 - **Every tick, accounted for.** What caused it, what it saw, what it cost, what it did, which version ran. Replay any tick against an edited config.
 - **Synths that talk to each other.** Synths run as processes that publish and subscribe on the Relay. One watches, one decides, one sends, each with its own leash.
-- **Failure you can read.** Repeated failures halt the process. Stalls get a bounded repair, proven before it's adopted. When Caedos gives up, you get an autopsy, not a red dot.
+- **Failure you can read.** Repeated failures halt the process. When a data source changes shape, Caedos can rewrite the synth that reads it, rehearsed first, and calls it repaired only once it has worked again. It can't yet do that for a web page read by selector. When Caedos gives up, you get an autopsy, not a red dot.
 - **Brings your tools.** MCP servers over HTTP or stdio, REST APIs, RSS, web pages, webhooks. Credentials stay in an encrypted vault and never appear in a trace.
 - **Yours to leave.** One SQLite file on your machine, your own model key, and a workspace export any time (secrets excluded).
 
@@ -131,12 +131,12 @@ Already on n8n or Zapier? The courier blueprint hands approved drafts to your we
 
 - **Not an agent loop.** No model decides what to do next at runtime. The synth does.
 - **Not code generation at runtime.** Synths are data interpreted by one engine.
-- **Not hosted.** It runs where you run it.
+- **Not hosted.** This Caedos runs where you run it. [Caedos Cloud](https://caedos.com/cloud) is the same one, run for you.
 - **Not multi-user yet.** One operator per install.
 
 ## Blueprints
 
-**Start from something that already works.** 9 blueprints ship with Caedos and are validated in CI. Install one from the control room (**Blueprints → Shadow → Deploy**), or ask your AI to.
+**Start from something that already works.** 10 blueprints ship with Caedos and are validated in CI. Install one from the control room (**Blueprints → Shadow → Deploy**), or ask your AI to.
 
 | Blueprint | What it does | Model calls |
 |---|---|---|
@@ -149,6 +149,7 @@ Already on n8n or Zapier? The courier blueprint hands approved drafts to your we
 | Keyword pulse analyst | Notices when chatter shifts, and says why. | Only on change, ≤ $0.02/day |
 | Relay bridge | Team glue: forwards findings to a digest topic. | None |
 | Outbound courier | Hands approved drafts to your n8n or Zapier webhook. | None |
+| Wake an agent | Starts your own AI agent, such as Claude Code, only when a feed has something new. | None |
 
 ## Security, plainly
 
@@ -170,9 +171,9 @@ Found a vulnerability? Email **support@caedos.com** rather than opening a public
 | Plan | Price | For |
 |---|---|---|
 | **Free** | $0 | Caedos on your machine, for personal use and for work, at a company of any size. Every feature, and no limit on synths. |
-| **Cloud** | Not built yet | The same Caedos, kept running for you, for work that has to stay up while your computer sleeps. It gets built when enough people ask: tell us at support@caedos.com. |
+| **Cloud** | $12 a month | The same Caedos, kept running for you, for work that has to stay up while your computer sleeps. [Caedos Cloud](https://caedos.com/cloud) has the plan, and says whether sign-up is open. |
 
-You bring your own model key and your provider bills you directly; Caedos takes no cut.
+On your machine you bring your own model key and your provider bills you directly; Caedos takes no cut.
 
 **The license:** Caedos is free for personal use and for work under the **Elastic License 2.0**. You may not offer it to others as a hosted or managed service. Each release package includes the full license and `THIRD_PARTY_NOTICES`. Your synths, configs and data are yours.
 
